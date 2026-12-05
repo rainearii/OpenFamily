@@ -390,4 +390,12 @@ export const coreMigrations: readonly Migration[] = [
             'ALTER TABLE users ADD COLUMN notify_task_assigned BOOLEAN NOT NULL DEFAULT true',
         ],
     },
+    {
+        // A bought item added to the family's Homebox inventory: the id of the
+        // entity it became there, so it is added once and can be linked to.
+        id: 'core/0019-shopping-homebox-entity',
+        statements: [
+            'ALTER TABLE shopping_items ADD COLUMN homebox_entity_id TEXT',
+        ],
+    },
 ];
